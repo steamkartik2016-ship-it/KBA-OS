@@ -1,0 +1,16 @@
+name: Build KBA OS
+on: [push, workflow_dispatch]
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:bookworm
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y live-build
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KBA-OS
+          path: out/*.iso
